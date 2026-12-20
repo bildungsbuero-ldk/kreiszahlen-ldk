@@ -39,6 +39,7 @@ GRUPPEN = [
     (r'^Natürliche Bevölkerungsbewegung|^Wanderungsbewegung', [4]),
     (r'^Betriebe insgesamt$', [7]),  # 2021: Kopfspalte der Tabelle „Ausgewählte Merkmale“
     (r'^Wohngebäude am ', [13]),
+    (r'^Landwirtschaftliche Betriebe in Hessen am 1\. März 2020$', [5]),  # 2026: Titel ohne „nach Größenklassen“, Inhalt wie Tabelle 5
 ]
 # Finanzen der Gemeinden bis Ausgabe 2022 (eine Tabelle statt der heutigen Tabellen 16–18): nur Spalten mit
 # gleichem Inhalt, einzeln geprüft. Muster für den Spaltenkopf (ohne Titelzeile) → Merkmal der Referenz.
@@ -61,9 +62,10 @@ FINANZEN_ALT = [
 # Geprüfte Einzelfälle, die der automatische Abgleich nicht erkennt (meist 2021: Kopf ohne Tabellentitel).
 # (Muster Tabellentitel, Muster Spaltenkopf, Merkmal der Referenz); gilt nur für sonst nicht zugeordnete Spalten.
 OVERRIDES = [
-    (r'^Fläche am |^Bevölkerung', r'^Fläche am 31\.12\.\d{4} in km2$', '1_3'),
+    (r'^Fläche am |^Bevölkerung', r'^Fläche am (?:31\.12\.|01\.01\.)\d{4} in km2$', '1_3'),  # 2026: „am 01.01.2025“
     (r'^Landwirtschaftliche Betriebe nach Größenklassen', r'^LF der Betriebe in Hektar$', '5_11'),
     (r'^Bodennutzung', r'^LF insgesamt$', '6_3'),
+    (r'^Bodennutzung', r'^darunter entfielen auf › darunter auf dem Ackerland › Weizen › darunter Winterweizen \(einschließlich Dinkel und Einkorn\)$', '6_8'),  # 2026
     (r'^Wohnungen in Wohn- und Nichtwohngebäuden', r'^insgesamt$', '13_3'),
     (r'^Wohnungen in Wohn- und Nichtwohngebäuden', r'^Räume$', '13_10'),
     (r'^Wohngebäude am ', r'^insgesamt$', '13_12'),
@@ -94,6 +96,16 @@ def data_sheets(wb):
     i0 = next(i for i, n in enumerate(names) if n.startswith('Inhalt'))
     return [(k, n) for k, n in enumerate(names[i0 + 1:], 1)]
 
+# Ab Ausgabe 2026 fehlt in den Summenzeilen oben der Gebietsschlüssel (Spalte A leer); dann über den genauen Gebietsnamen.
+OHNE_SCHLUESSEL = {'Land Hessen': '000000', 'Kreisfreie Städte': '100000', 'Landkreise': '200000'}
+
+def row_ags(r):
+    if not r: return None
+    if r[0] is not None:
+        k = str(r[0]).strip()
+        return k if re.fullmatch(r'\d{6}', k) else None
+    return OHNE_SCHLUESSEL.get(K.clean(r[1])) if len(r) > 1 and isinstance(r[1], str) else None
+
 def parse(path):
     """Wie kreiszahlen.parse, zusätzlich für Ausgaben mit benannten Blättern, ohne Titelzeile (2021)
     und mit einer Zeile Spaltennummern unter dem Tabellenkopf."""
@@ -111,7 +123,7 @@ def parse(path):
         hdr0 = [K.clean(x) for x in rows[h]]
         if not ('Gebiets' in (hdr0[0] or '') or 'schlüssel' in (hdr0[0] or '')):
             out[no] = dict(title=title, sheet=name, cols={}, rows=[]); continue
-        first = next((i for i in range(h + 1, min(len(rows), 15)) if rows[i][0] is not None and re.fullmatch(r'\d{6}', str(rows[i][0]).strip())), None)
+        first = next((i for i in range(h + 1, min(len(rows), 15)) if row_ags(rows[i])), None)
         if first is None:
             out[no] = dict(title=title, sheet=name, cols={}, rows=[]); continue
         numrow = {i for i in range(h, first) if all(isinstance(x, (int, float)) or x is None for x in rows[i][2:]) and any(isinstance(x, (int, float)) for x in rows[i][2:])}
@@ -134,11 +146,10 @@ def parse(path):
                 if mk: colfn[j + 1] = sorted(mk)
         data, last = [], first
         for k, r in enumerate(rows[first:], first):
-            if r and r[0] is not None and re.fullmatch(r'\d{6}', str(r[0]).strip()): last = k
+            if row_ags(r): last = k
         for r in rows[first:]:
-            if r[0] is None: continue
-            k = str(r[0]).strip()
-            if not re.fullmatch(r'\d{6}', k): continue
+            k = row_ags(r)
+            if not k: continue
             data.append(dict(ags=k, name=K.clean(r[1]), vals={j + 1: r[j] for j in range(2, len(r)) if j + 1 in cols}))
         fn, quelle = K.notes_text(rows, last + 1)
         if not notitle:

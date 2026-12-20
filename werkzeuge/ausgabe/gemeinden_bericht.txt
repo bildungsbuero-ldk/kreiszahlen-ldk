@@ -113,6 +113,23 @@
    „9“→T9: Zuordnung 'Zum 30. September 2023 › Beschäftigte › Anzahl' → 9_4 'Zum 30. September 2024 › Tätige Personen › Anzahl' (0.81)
    Blatt „22“ ohne Gegenstück in der Referenz, entfällt: Zusammensetzung des Regionalverbands FrankfurtRheinMain und des Zweckverbands Raum Kassel
 == Ausgabe 2025 (HGSt_j2025.xlsx)
+== Ausgabe 2026 (HGSt_j2026.xlsx)
+   „5“→T5: Zuordnung 'Landwirtschaftlich genutzte Fläche in Hektar' → 5_11 'Landwirt-schaftlich genutzte Fläche der Betriebe in Hektar' (0.89)
+   „11“→T11: Zuordnung 'Wohnungen insgesamt (einschließlich Baumaßnahmen an bestehenden Gebäuden)' → 11_16 'Wohnungen insgesamt (einschleßlich Baumaßnahmen an bestehenden Gebäuden)' (0.99)
+   „12“→T12: Zuordnung 'Fertiggestellte Wohnungen insgesamt (einschließlich Baumaßnahmen an bestehenden Gebäuden)' → 12_16 'Fertiggestellte Wohnungen insgesamt (einschleßlich Baumaßnahmen an bestehenden Gebäuden)' (0.99)
+   „16“→T16: Zuordnung 'Einzahlungen › davon › Investitions- und Finanzierungstätigkeit › 1 000 Euro' → 16_7 'Einzahlungen › davon › Investitions- und Finanzierungs- tätigkeit › 1 000 Euro' (0.91)
+   „18“→T18: Zuordnung 'davon › Investitionskredite › 1 000 Euro' → 18_9 'davon › Investitions-kredite › 1 000 Euro' (0.99)
+   Blatt „22“ ohne Gegenstück in der Referenz, entfällt: Zusammensetzung des Regionalverbands FrankfurtRheinMain und des Zweckverbands Raum Kassel
+   1_3 Ausgabe 2026: Berichtszeitraum 1. Januar 2025 (Stichtag 1. Januar) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_11 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_10 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_9 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_8 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_7 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_6 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_5 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_4 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
+   5_3 Ausgabe 2026: Berichtszeitraum 1. März 2020 (Stichtag 1. März) weicht von der Art der Referenz ab (Jahr); erscheint nicht im Zeitverlauf
 == Auffällige Sprünge des Kreiswerts (Faktor > 2,5 zur Vorjahresausgabe)
    1_9 Ausgabe 2021: 54 → Ausgabe 2022: -9  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › Anzahl)
    1_9 Ausgabe 2022: -9 → Ausgabe 2023: 3925  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › Anzahl)
@@ -120,11 +137,13 @@
    1_9 Ausgabe 2024: 1199 → Ausgabe 2025: -370  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › Anzahl)
    3_8 Ausgabe 2022: 782 → Ausgabe 2023: 4862  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › Anzahl)
    3_8 Ausgabe 2024: 2322 → Ausgabe 2025: 563  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › Anzahl)
+   3_8 Ausgabe 2025: 563 → Ausgabe 2026: 166  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › Anzahl)
    3_9 Ausgabe 2022: 2.7142 → Ausgabe 2023: 16.4296  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › %)
    3_9 Ausgabe 2024: 6.7392 → Ausgabe 2025: 1.7117  (Zu- bzw. Abnahme (–) gegenüber 31.12.2023 › %)
    4_14 Ausgabe 2022: -35 → Ausgabe 2023: 215  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
    4_14 Ausgabe 2023: 215 → Ausgabe 2024: -69  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
    4_14 Ausgabe 2024: -69 → Ausgabe 2025: 33  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
+   4_14 Ausgabe 2025: 33 → Ausgabe 2026: 124  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
    4_15 Ausgabe 2022: 989 → Ausgabe 2023: 5080  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
    4_15 Ausgabe 2024: 2407 → Ausgabe 2025: 932  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
    4_16 Ausgabe 2022: 954 → Ausgabe 2023: 5295  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
@@ -132,6 +151,9 @@
    4_17 Ausgabe 2024: 1581 → Ausgabe 2025: 412  (Wanderungsbewegung über die Gemeindegrenze › Mehr bzw. weniger (–) Zug)
    11_10 Ausgabe 2023: 408 → Ausgabe 2024: 118  (Wohngebäude (ohne Baumaßnahmen an bestehenden Gebäuden) › Wohnungen › )
    11_14 Ausgabe 2024: 604763 → Ausgabe 2025: 234115  (Nichtwohngebäude (ohne Baumaßnahmen an bestehenden Gebäuden) › Umbaute)
+   11_14 Ausgabe 2025: 234115 → Ausgabe 2026: 876606  (Nichtwohngebäude (ohne Baumaßnahmen an bestehenden Gebäuden) › Umbaute)
+   11_15 Ausgabe 2025: 40182 → Ausgabe 2026: 105740  (Nichtwohngebäude (ohne Baumaßnahmen an bestehenden Gebäuden) › Nutzflä)
+   12_15 Ausgabe 2025: 79588 → Ausgabe 2026: 28902  (Nichtwohngebäude (ohne Baumaßnahmen an bestehenden Gebäuden) › Nutzflä)
    18_8 Ausgabe 2021: 9743.62 → Ausgabe 2022: 1350  (davon › Kassenkredite › 1 000 Euro)
    16_17 Ausgabe 2023: 16069.2 → Ausgabe 2024: -33421.5  (Finanzierungssaldo am 31.12.2024 › 1 000 Euro)
    16_17 Ausgabe 2024: -33421.5 → Ausgabe 2025: -121759  (Finanzierungssaldo am 31.12.2024 › 1 000 Euro)
